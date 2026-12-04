@@ -71,6 +71,8 @@ E2E는 먼저 빌드된 앱을 preview 서버로 실행합니다. preview 주소
 
 ## 이번 구현의 검증 결과
 
+GitHub Pages 배포 설정은 `.github/workflows/pages.yml`에 있습니다. 저장소 Settings → Pages에서 Source를 GitHub Actions로 설정하면 main에 push할 때 테스트·빌드·배포합니다. 배포 예정 주소는 `https://oinkoink-1234.github.io/Phonics_study/`입니다. `GITHUB_PAGES=true` 환경 변수로 빌드할 때 앱·아이콘·PWA 경로를 `/Phonics_study/`로 지정합니다. 현재 계정에서는 비공개 저장소 Pages가 지원되지 않으므로, 소유자 승인 후 공개 전환하거나 지원 요금제를 사용해야 합니다.
+
 - `npm run build`: TypeScript 검사 및 PWA 프로덕션 빌드 성공.
 - `npm run test`: 도메인·저장소·컴포넌트 13개 테스트 통과.
 - PowerShell에서 `$env:REAL_OCR='1'; npm run test:e2e`: 6개 통과, 2개 의도적 제외. Chromium에서 실제 영어 OCR 모델로 생성 이미지의 cat/dog/sun 인식과 오프라인 재시작을 검사했습니다. Chromium 및 WebKit에서 등록·학습·복습 저장·재시작·백업 다운로드·필기와 크기 변경을 검사했습니다. WebKit의 실제 OCR 및 서비스 워커 네트워크 전환은 제외했습니다.
